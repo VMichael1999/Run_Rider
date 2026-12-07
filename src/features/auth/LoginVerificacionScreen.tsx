@@ -248,6 +248,14 @@ export function LoginVerificacionScreen({ route, navigation }: LoginVerificacion
           loading={isLoading}
           accessibilityLabel="Verificar código OTP"
         />
+        <AppButton
+          label="Autocompletar (1234)"
+          variant="ghost"
+          size="sm"
+          onPress={() => setCode('1234')}
+          style={{ marginTop: 8 }}
+          accessibilityLabel="Autocompletar código demo 1234"
+        />
       </View>
     </View>
   );
