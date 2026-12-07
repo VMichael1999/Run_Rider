@@ -16,6 +16,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import * as Haptics from 'expo-haptics';
 import type { AuthStackParamList } from '@navigation/types';
 import { useLogin } from './hooks/useLogin';
+import { useAuthStore } from '@store/useAuthStore';
 import { AppButton } from '@shared/components/ui/AppButton';
 import { CountryBottomSheet } from './components/CountryBottomSheet';
 import { TermsPoliciesCard } from './components/TermsPoliciesCard';
@@ -146,6 +147,18 @@ export function LoginScreen() {
           loading={isLoading}
           style={styles.button}
           accessibilityLabel="Enviar código de verificación"
+        />
+
+        <AppButton
+          label="Explorar como Pasajero (Demo)"
+          variant="ghost"
+          size="md"
+          onPress={() => {
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+            useAuthStore.getState().setAuthenticated('demo_token', 'cliente');
+          }}
+          style={[styles.button, { marginTop: 10 }]}
+          accessibilityLabel="Explorar app como pasajero en modo demo"
         />
 
         <View style={styles.termsCard}>

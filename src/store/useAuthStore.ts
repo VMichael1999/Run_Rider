@@ -13,11 +13,11 @@ interface AuthState {
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
-  phone: '',
+  phone: '999888777',
   countryCode: '+51',
-  role: null,
-  isAuthenticated: false,
-  token: null,
+  role: 'cliente',
+  isAuthenticated: true,
+  token: 'mock_jwt_token',
   setPhone: (phone, countryCode) => set({ phone, countryCode }),
   setAuthenticated: (token, role) => set({ token, role, isAuthenticated: true }),
   logout: () => set({ token: null, role: null, isAuthenticated: false, phone: '', countryCode: '+51' }),
